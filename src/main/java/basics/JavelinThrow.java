@@ -91,11 +91,17 @@ public class JavelinThrow {
      * @return the position of the javelin in the field
      */
     public static JavelinPosition findJavelin(char[][] field) {
-         // TODO
-         return new JavelinPosition(-1,-1);
-
+        int field_length = field.length;
+        int field_length_2 = field[0].length;
+        for (int i = 0; i < field_length; i++) {
+            for (int j = 0; j < field_length_2; j++) {
+                if (field[i][j] == '#') {
+                    return new JavelinPosition(j, i);
+                }
+            }
+        }
+        return new JavelinPosition(-1, -1);
     }
-
     /**
      * This method takes a two-dimensional array representing the javelin throw
      * field and returns true if the javelin throw was valid. Otherwise, it
@@ -112,11 +118,20 @@ public class JavelinThrow {
      * @return true if throw is valid, false if the throw is invalid.
      */
     public static boolean isThrowValid(char[][] field) {
-        int fieldWidth = field[0].length;
-        int fieldHeight = field.length;
+        JavelinPosition javelin = findJavelin(field);
 
-         // TODO
-         return false;
+        boolean boundaryAbove = false;
+        boolean boundaryBelow = false;
 
+        for (int y = 0; y < field.length; y++) {
+            if (field[y][javelin.x] == 'x') {
+                if (y < javelin.y) {
+                    boundaryAbove = true;
+                } else if (y > javelin.y) {
+                    boundaryBelow = true;
+                }
+            }
+        }
+        return boundaryAbove && boundaryBelow;
     }
 }

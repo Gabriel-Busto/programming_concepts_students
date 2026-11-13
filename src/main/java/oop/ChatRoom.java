@@ -39,18 +39,18 @@ public class ChatRoom {
     /**
      * A chat room user.
      */
+    @SuppressWarnings("ClassCanBeRecord")
     public static class ChatUser {
-        // TODO add variables if needed
+        private final String name;
 
         // Constructor
         public ChatUser(String name) {
-            // TODO
+            this.name = name;
         }
 
         // Returns the name of the user
         public String getName() {
-            // TODO
-             return null;
+             return name;
         }
     }
 
@@ -59,8 +59,7 @@ public class ChatRoom {
      * @return the message log
      */
     public ArrayList<String> getMessageLog() {
-        // TODO
-         return null;
+        return messageLog;
     }
 
     /**
@@ -73,7 +72,8 @@ public class ChatRoom {
      * @param text   The message
      */
     public void writeMessage(ChatUser user, String text) {
-        // TODO
+        String message = user.getName() + " wrote " + text;
+        messageLog.add(message);
     }
 
     //===================================================

@@ -23,9 +23,15 @@ public class Anagram {
      * letter.
      **/
     public static int[] countAlphabet(String s) {
-         return null;
-    }
+        int[] frequences = new int[26];
 
+        for (char letter : s.toLowerCase().toCharArray()) {
+            if (letter >= 'a' && letter <= 'z') {
+                frequences[letter - 'a']++;
+            }
+        }
+        return frequences;
+    }
 
     /**
      * Check whether one string is an anagram of another string. It is
@@ -40,8 +46,16 @@ public class Anagram {
      * @param s2 The second string.
      * @return <code>true</code> iff. the two strings are anagrams.
      **/
-    public static boolean isAnagram(String s1,
-                                    String s2) {
-         return false;
+    public static boolean isAnagram(String s1, String s2) {
+        int[] l1 = countAlphabet((s1));
+        int[] l2 = countAlphabet(s2);
+        if (l1.length != l2.length) {return false;}
+        for (int i = 0; i < l1.length; i++) {
+            if (l1[i] != l2[i]) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

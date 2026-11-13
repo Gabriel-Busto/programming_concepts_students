@@ -29,6 +29,8 @@ public class RunLengthEncoding {
 
     /**
      * Class that represents one repeating character.
+     * private : seule la classe RepeatingValue peut accéder à et modifier value et numRepetitions
+     * 2 fonctions de return après pour permettre aux méthodes externes de connaître la valeur, pas d'y accéder
      */
     public static class RepeatingValue {
         private char value;            // the character
@@ -55,16 +57,16 @@ public class RunLengthEncoding {
     /**
      * You should use only the following member variable to store the Run Length Encoding.
      * There's no need to create any additional member variables.
+     * Crée la variable.
      **/
     private final List<RepeatingValue> repeatingValues;
 
-
     /**
      * Constructs a new RunLengthEncoding object representing an empty string.
+     * Construis la variable (sert un peu à rien)
      */
     public RunLengthEncoding() {
-        // TODO
-         repeatingValues = null;
+        repeatingValues = new ArrayList<>();
     }
 
     /**
@@ -74,8 +76,9 @@ public class RunLengthEncoding {
      * @param content the string to be encoded using Run Length Encoding
      */
     public RunLengthEncoding(String content) {
-        // TODO
-         repeatingValues = null;
+        repeatingValues = new ArrayList<>();
+        for (int i = 0; i < content.length(); i++)
+            append(content.charAt(i));
     }
 
     /**
@@ -84,8 +87,17 @@ public class RunLengthEncoding {
      * @param value the character to be appended
      */
     public void append(char value) {
-        // TODO
-    }
+        if (! repeatingValues.isEmpty()) {
+            RepeatingValue last = repeatingValues.get(repeatingValues.size() - 1);
+            if (last.value == value) {
+                // same character as the last run: just extend it
+                last.numRepetitions++;
+                return;
+            }
+        }
+        // list is empty or the character differs: start a new run
+        repeatingValues.add(new RepeatingValue(value, 1));
+        }
 
     /**
      * Returns the compressed representation.
@@ -101,10 +113,17 @@ public class RunLengthEncoding {
      *   and 'a' is repeated three times, this method returns "dddddaaa".
      *
      * @return the uncompressed string
+     * StringBuilder permet de modifier directement le String, append à un String crée une nouvelle chaîne
+     * permet donc de réduire le coût d'opérations
      */
     public String getUncompressed() {
-        // TODO
-         return null;
+        StringBuilder sb = new StringBuilder();
+        for (RepeatingValue rv : repeatingValues) {
+            for (int i = 0; i < rv.getNumRepetitions(); i++) {
+                sb.append(rv.getValue());
+            }
+        }
+        return sb.toString();
     }
 
     // Run this main method to see an example:
