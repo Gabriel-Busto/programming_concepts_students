@@ -43,64 +43,100 @@ package algorithms;
  *  - (C)' = 0 with C a constant
  */
 public abstract class Expression {
-
     /**
      * Creates the basic variable expression 'x'
      * @return the expression 'x'
      */
     public static Expression x() {
-         return null;
+         return new Expression() {
+             public double evaluate(double xValue) {
+                 return xValue;
+             }
+             public Expression derivate() {
+                 return value(1);
+             }
+         };
     }
-
     /**
      * Creates the basic constant expression 'v'
      * @return the expression 'v'
      */
     public static Expression value(double v) {
-         return null;
+        double newValue = v;
+        return new Expression() {
+            public double evaluate(double xValue) {
+                return newValue;
+            }
+            public Expression derivate() {
+                return value(0);
+            }
+        };
     }
-
     /**
      * Creates the binary expression 'this + r'
      * @param r the right operator
      * @return the binary expression 'this + r'
      */
     public Expression plus(Expression r) {
-         return null;
-    }
+        Expression left = this;
+        return new Expression() {
 
+            public double evaluate(double xValue) {
+                return left.evaluate(xValue) + r.evaluate(xValue);
+            }
+
+            public Expression derivate() {
+                return left.derivate().plus(r.derivate());
+            }
+        };
+    }
     /**
      * Creates the binary expression 'this - r'
      * @param r the right operator
      * @return the binary expression 'this - r'
      */
     public Expression minus(Expression r) {
-         return null;
-    }
+        Expression left = this;
+        return new Expression() {
 
+            public double evaluate(double xValue) {
+                return left.evaluate(xValue) -  r.evaluate(xValue);
+            }
+
+            public Expression derivate() {
+                return left.derivate().minus(r.derivate());
+            }
+        };
+    }
     /**
      * Creates the binary expression 'this * r'
      * @param r the right operator
      * @return the binary expression 'this * r'
      */
     public Expression mul(Expression r) {
-         return null;
-    }
+        Expression left = this;
+        return new Expression() {
 
+            public double evaluate(double xValue) {
+                return left.evaluate(xValue) *  r.evaluate(xValue);
+            }
+
+            public Expression derivate() {
+                return left.derivate().mul(r).plus(r.derivate().mul(left));
+            }
+        };
+    }
     /**
      * Evaluate the expression with fixed value for x
      * @param xValue the value taken by x for the evaluation
      * @return the evaluation of the expression considering x=xValue
      */
     public abstract double evaluate(double xValue);
-
     /**
      * Derivate the expression wrt to 'x'
      * @return the derivative of the expression with respect to 'x'
      */
     public abstract Expression derivate();
-
-
 
 
 

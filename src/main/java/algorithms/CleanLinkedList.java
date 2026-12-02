@@ -20,8 +20,16 @@ public class CleanLinkedList {
     Node last = null;
 
     public void add(int v) {
-        // TODO
-        
+
+        if (first == null) {
+            first = new Node(v, null);
+            last = first;
+        }
+
+        else {
+            last.next = new Node(v, null);
+            last = last.next;
+        }
     }
 
     public void add(int ... values) {
@@ -37,20 +45,36 @@ public class CleanLinkedList {
      *         of elements as list but without duplicates.
      */
     public CleanLinkedList clean() {
-        // TODO
-         return null;
+        boolean notClean = true;
+        Node current = first;
+
+        while (notClean) {
+            if (current == null || current.next == null) {
+                notClean = false;
+                break;
+            }
+
+            else if (current.v == current.next.v) {
+                if (current.next == last) {
+                    last = current;
+                }
+                current.next = current.next.next;
+            }
+            else {
+                current = current.next;
+            }
+        }
+        return this;
     }
 
 
     class Node {
         int v;
         Node next;
+        // constructeur obligatoire de la classe Node
         Node(int v, Node next) {
             this.v = v;
             this.next = next;
         }
     }
-
-
 }
-

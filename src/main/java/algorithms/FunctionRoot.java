@@ -47,8 +47,21 @@ public class FunctionRoot {
      * @return the root of f
      */
     public static int findRoot(Function f) {
-        // TODO
-         return Integer.MAX_VALUE;
+        int minDomain = f.getMinDomain();
+        int maxDomain = f.getMaxDomain();
+        int mid = (minDomain + maxDomain) / 2;
+        while (minDomain <= maxDomain){
+            if (f.evaluates(mid) == 0) {
+                return mid;
+            }
+            if (f.evaluates(mid) < 0) {
+                minDomain = mid + 1;
+            }
+            if (f.evaluates(mid) > 0) {
+                maxDomain = mid - 1;
+            }
+            mid = (minDomain + maxDomain) / 2;
+        }
+        throw new IllegalStateException("La fonction n'a pas de racine");
     }
-
 }

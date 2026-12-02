@@ -3,6 +3,7 @@ package algorithms;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.ArrayList;
 
 
 /**
@@ -32,12 +33,26 @@ public class MedianOfPairs {
      *
      */
     public static Pair median(List<Pair> list) {
-        // TODO
-         return null;
+        // Work on a copy so the caller's list is left untouched
+        List<Pair> sorted = new ArrayList<>(list);
+
+        // Increasing lexicographic order: compare first, then break ties with second
+        Collections.sort(sorted, new Comparator<Pair>() {
+            @Override
+            public int compare(Pair a, Pair b) {
+                if (a.first != b.first) {
+                    return Integer.compare(a.first, b.first);
+                }
+                return Integer.compare(a.second, b.second);
+            }
+        });
+
+        return sorted.get(sorted.size() / 2);
     }
 
     public static class Pair {
-        int first, second;
+        int first;
+        int second;
         public Pair(int first, int second) {
             this.first = first;
             this.second = second;

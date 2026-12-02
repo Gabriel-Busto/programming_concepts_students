@@ -1,9 +1,11 @@
 package fp;
 
+import java.util.ArrayList;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
 import java.util.function.Function;
+import java.util.ArrayList;
 
 public class BrickCounter {
     /**
@@ -78,8 +80,11 @@ public class BrickCounter {
      * @return an array with the number of bricks per box
      */
     public static int[] countBricks(Brick[] bricks, int n, Function<Brick, Integer> sorter) {
-        // TODO
-         return null;
+        int[] list = new int[n];
+        for (Brick brick : bricks) {;
+            list[sorter.apply(brick)] += 1;
+        }
+        return list;
     }
 
 
@@ -126,7 +131,24 @@ public class BrickCounter {
      */
     public static int[] countBricksTwoThreads(Brick[] bricks, int n, Function<Brick, Integer> sorter,
                                               ExecutorService executor) {
-        // TODO
-         return null;
+        try {
+            int middle = bricks.length / 2;
+            Future<int[]> first = executor.submit(() ->
+                    countBricks(java.util.Arrays.copyOfRange(bricks, 0, middle), n, sorter));
+            Future<int[]> second = executor.submit(() ->
+                    countBricks(java.util.Arrays.copyOfRange(bricks, middle, bricks.length), n, sorter));
+            int[] firstCounts = first.get();
+            int[] secondCounts = second.get();
+            int[] total = new int[n];
+            for (int i = 0; i < n; i++) {
+                total[i] = firstCounts[i] + secondCounts[i];
+            }
+            return total;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return null;
+        } catch (Exception e) {
+            return null;
+        }
     }
 }

@@ -18,4 +18,19 @@ class FibonacciTest {
     public void test75() {
         assertEquals(2111485077978050L, Fibonacci.fibonacci(75));
     }
+
+    @Test
+    public void test4() {
+        assertEquals(3, Fibonacci.fibonacci(4));
+    }
+
+    @Test
+    public void test3() {
+        assertEquals(2, Fibonacci.fibonacci(3));
+    }
+
+    @Test
+    public void test5() {
+        assertEquals(5, Fibonacci.fibonacci(5));
+    }
 }

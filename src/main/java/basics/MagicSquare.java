@@ -25,7 +25,6 @@ public class MagicSquare {
      */
     @SuppressWarnings("SameReturnValue")
     public static boolean isMagicSquare(int [][] matrix) {
-        // TODO Implement the body of this method, feel free to add other methods but do not change the signature of isMagiSquare
         int length = matrix.length;
         for (int i = 1; i <= Math.pow(length, 2); i++ ) {
             if (! contient(matrix, i)) return false;

@@ -23,10 +23,17 @@ public class Fibonacci {
         if (n < 0) {
             throw new IllegalArgumentException("n should be non-negative");
         }
-        if (n <= 1) {
+        if (n <= 2) {
             return n;
         }
-        return Math.addExact(fibonacci(n - 1) , fibonacci(n - 2)); // I use addExact to avoid silent overflow
+         long backback = 0;
+         long back = 1;
+         long current = 0;
+         for (int i = 2; i <= n; i++) {
+             current = Math.addExact(back, backback);
+             backback = back;
+             back = current;
+         }
+         return current;
      }
-
 }

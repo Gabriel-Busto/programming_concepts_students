@@ -114,6 +114,11 @@ public class KNN {
         final double [] grades; // grades[i] = inginious grades obtained by this student for exercise i
         final boolean success;  // true if the student succeeded at the exam, false otherwise
 
+        /**
+         * @param grades
+         * @param success
+         * constructeur éponyme obligatoire de la classe Student
+         */
         public Student(double [] grades, boolean success) {
             this.grades = grades;
             this.success = success;
@@ -130,10 +135,21 @@ public class KNN {
      * @param k >= 1 the number of most similar students used to make the prediction
      * @return the prediction of success. True if the number of successes
      *         among the k most similar students is > k/2, false otherwise
+     * La lambda s -> euclideanDistance(s.grades, grades) reçoit un Student s et renvoie sa distance au nouvel étudiant (dont les grades sont capturés).
+     * comparingDouble reçoit la lambda et renvoie un objet Comparator. À chaque appel, ce comparateur reçoit deux Student, calcule leurs deux distances via la lambda, et renvoie un entier qui dit lequel passe en premier.
+     * Arrays.sort reçoit le tableau sorted et le comparateur. Son algorithme (TimSort) choisit des paires d’étudiants, les soumet au comparateur, reçoit un entier en retour, et réorganise sorted sur place (elle ne renvoie rien).
      */
     public static boolean predictSuccess(Student [] students, double[] grades, int k) {
-        // TODO
-         return false;
+        Student[] sorted = Arrays.copyOf(students, students.length);
+        Arrays.sort(sorted, Comparator.comparingDouble( s -> euclideanDistance(s.grades, grades)));
+        int number = 0;
+        int limit = Math.min(k, sorted.length);
+        for (int i = 0; i < limit; i++) {
+            Student s = sorted[i];
+            if (s.success) {number++;}
+
+        }
+        return number > k/2;
     }
 
     public static double euclideanDistance(double[] a, double[] b) {

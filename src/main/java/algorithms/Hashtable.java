@@ -62,6 +62,7 @@ public class Hashtable {
      * @return the index in which the value associated with the key must be stored
      */
     private int hash(String key) {
+
         return Math.abs(key.hashCode()) % N;
     }
 
@@ -116,10 +117,19 @@ public class Hashtable {
      * Removes the value associated with a key from the map and returns it
      *
      * @param key the key
-     * @return the value associated with they key or null if the key is not in the map
+     * @return the value associated with the key or null if the key is not in the map
      */
     public Integer delete(String key) {
-        // TODO
-         return null;
+        Hashtable copy = this;
+        Integer result = copy.get(key);
+        int index = hash(key);
+        LinkedList<Entry> bucket = table[index];
+        table[index] = new LinkedList<Entry>();
+        for (Entry entry : bucket) {
+            if (!entry.key.equals(key)) {
+                this.put(entry.key, entry.value);
+            }
+        }
+        return result;
     }
 }

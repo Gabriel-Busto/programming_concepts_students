@@ -43,6 +43,27 @@ public class MaximumSumSubarray {
      *          is a tie, the one that starts the earliest is returned)
      */
     public static ArrayIndex maximumSumSubarray(int [] array) {
-         return new ArrayIndex(-1, -1);
+        int currentStart = 0;
+        int bestStart  = 0;
+        int bestEnd = 0;
+        int currentSum = array[0];
+        int bestSum = array[0];
+
+        for (int i = 1; i < array.length; i ++) {
+            if (currentSum < 0) {
+                currentStart = i;
+                currentSum = array[i];
+            }
+            else {
+                currentSum += array[i];
+            }
+
+            if (currentSum > bestSum) {
+                bestSum = currentSum;
+                bestStart = currentStart;
+                bestEnd = i;
+            }
+        }
+        return new ArrayIndex(bestStart, bestEnd);
     }
 }

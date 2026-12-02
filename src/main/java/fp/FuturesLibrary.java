@@ -1,9 +1,11 @@
 package fp;
 
-import java.util.ArrayList;
+import java.util.*;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.function.Predicate;
 
 /**
@@ -93,8 +95,18 @@ public class FuturesLibrary {
                                          Predicate<Book> predicate,
                                          int startBookIndex,
                                          int countBooks) {
-        // TODO
-         return 0;
+        int end = startBookIndex + countBooks;
+        if (startBookIndex < 0 || countBooks < 0 || end > library.getNumberOfBooks()) {
+            throw new IllegalArgumentException();
+        }
+        int count = 0;
+        for (int i = startBookIndex; i < end; i++) {
+            Book currentBook = library.getBook(i);
+            if (predicate.test(currentBook)) {
+                count+=1;
+            }
+        }
+        return count;
     }
 
     /**
@@ -120,11 +132,56 @@ public class FuturesLibrary {
                                                     Predicate<Book> predicate,
                                                     ExecutorService executor,
                                                     int countThreads) {
-        if (countThreads == 0) {
+        if (countThreads <= 0) {
             throw new IllegalArgumentException();
         }
-
-        // TODO
-         return 0;
+        int n = library.getNumberOfBooks();
+        List<Future<Integer>> futures = new ArrayList<>();
+        int result = 0;
+        try {
+            for (int i = 0; i < countThreads; i++) {
+                int start = (int) ((long) i * n / countThreads);
+                int end = (int) ((long) (i + 1) * n / countThreads);
+                int countBooks = end - start;
+                futures.add(executor.submit(
+                        () -> countMatchingBooks(library, predicate, start, countBooks)));
+            }
+            for (Future<Integer> future : futures) {
+                result += future.get();
+            }
+        } catch (InterruptedException e) {
+            for (Future<Integer> future : futures) {
+                future.cancel(true);
+            }
+            Thread.currentThread().interrupt();
+            return 0;
+        } catch (ExecutionException | CancellationException | RejectedExecutionException e) {
+            for (Future<Integer> future : futures) {
+                future.cancel(true);
+            }
+            return 0;
+        }
+        return result;
     }
+
+    /*
+     * Version précédente conservée à titre documentaire :
+     *
+     * int result = 0;
+     * int n = library.getNumberOfBooks();
+     * int[] list = new int[countThreads];
+     * for (int i = 0; i < countThreads; i++) {
+     *     int start = i * n / countThreads;
+     *     int end = n / countThreads + i * n / countThreads;
+     *     int countBooks = end - start;
+     *     Future<Integer> future = executor.submit(
+     *             () -> countMatchingBooks(library, predicate, start, countBooks));
+     *     Integer futureCount = future.get();
+     *     list[i] = futureCount;
+     * }
+     * for (int i = 0; i < countThreads; i++) {
+     *     result += list[i];
+     * }
+     * return result;
+     */
 }
